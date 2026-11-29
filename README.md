@@ -35,3 +35,18 @@ netlify dev --port 8889
 - `src/routes/__root.tsx` — document metadata and font loading
 - `src/styles.css` — complete visual system and responsive behavior
 - `public/images/` — brand and venue photography
+
+## BtB website (v2.0.0, 29 Nov 2026)
+
+Everything on the site that can change — prices, player numbers, game times, opening hours,
+phone/email/address, rooms, reviews and FAQs — is read live from the BtB app (Supabase).
+See `src/lib/btb.ts`. The site version is `SITE_VERSION` in that file.
+
+Build and publish:
+
+1. `npm install` (first time only), then `npm run build`
+2. Copy everything in `dist/client/` into `btb-app/new-site/` and push btb-app.
+
+Where it lives is set at build time (see `vite.config.ts`):
+`SITE_BASE` (default `/test/new-site/`), `APP_BASE` (default `/test/`), `SITE_URL`.
+At go-live: `SITE_BASE=/ SITE_URL=https://www.btbescaperooms.co.nz/ npm run build`.
