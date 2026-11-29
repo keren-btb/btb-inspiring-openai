@@ -483,19 +483,19 @@ function HomePage() {
               <span>{vrCasualPrice != null ? 'per person, per ride' : 'per ride'}</span>
             </div>
           )}
-          {vrCasual && (
-            <div className="vr-casual-note">
-              <MessageCircle size={20} />
-              <p>{data?.text?.vrCasual?.sub || 'Not booking a full hour? Drop us a message and we’ll let you know if we can fit you in for a shorter session.'}</p>
-              <button type="button" className="vr-note-btn" onClick={() => setContactOpen(true)}>Message us</button>
-            </div>
-          )}
           {vrPrice && (
             <div className="vr-price featured">
               <Clock3 />
               <small>By the hour</small>
               <strong>{vrPrice}</strong>
               <span>unlimited rides for your group</span>
+            </div>
+          )}
+          {vrCasual && (
+            <div className="vr-casual-note">
+              <MessageCircle size={20} />
+              <p>{data?.text?.vrCasual?.sub || 'Not booking a full hour? Drop us a message and we’ll let you know if we can fit you in for a shorter session.'}</p>
+              <button type="button" className="vr-note-btn" onClick={() => setContactOpen(true)}>Message us</button>
             </div>
           )}
           {vrGame ? (
