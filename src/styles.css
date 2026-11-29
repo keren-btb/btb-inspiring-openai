@@ -3099,3 +3099,31 @@ button.room-image-wrap:focus-visible { outline: 3px solid var(--teal); outline-o
 .visit-address { align-items: center; color: rgba(248, 243, 233, 0.78); display: flex; flex-wrap: wrap; font-size: 14px; gap: 6px; margin-top: 22px; }
 .visit-address a { color: var(--teal); font-weight: 700; }
 .footer-brand img { filter: none; opacity: 1; }
+
+/* ---- 2.0.5: fun font, brighter headings, bigger teal strip ---- */
+:root { --fun: "Fredoka", "DM Sans", sans-serif; }
+.nav-links > a, .nav-links button, .nav-contact, .button, .vr-note-btn, .contact-us-btn { font-family: var(--fun); letter-spacing: 0.02em; }
+.nav-links > a, .nav-contact { font-size: 16px; font-weight: 600; }
+.button { font-size: 15px; font-weight: 600; }
+.section-heading h2 em { color: var(--teal); }
+.section-heading > p { font-size: 18px; max-width: 560px; }
+.town-hl { color: var(--teal); font-weight: 700; font-size: 1.2em; }
+.intro-link { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.intro-strip.five { grid-template-columns: repeat(5, 1fr); }
+.intro-strip > a { align-items: center; border-right: 1px solid rgba(19, 30, 51, 0.18); display: flex; gap: 18px; justify-content: center; min-height: 140px; padding: 26px 20px; color: inherit; text-decoration: none; transition: background 0.2s; }
+.intro-strip > a:last-child { border-right: 0; }
+.intro-strip > a:hover { background: rgba(255, 255, 255, 0.16); }
+.intro-strip svg { height: 34px; width: 34px; }
+.intro-strip span { font-size: 14px; letter-spacing: 0.06em; }
+.intro-strip strong { font-family: var(--fun); font-size: 28px; font-weight: 600; line-height: 1.15; }
+@media (max-width: 1100px) {
+  .intro-strip, .intro-strip.five { grid-template-columns: repeat(3, 1fr); }
+  .intro-strip > a { border-bottom: 1px solid rgba(19, 30, 51, 0.18); }
+}
+@media (max-width: 640px) {
+  .intro-strip, .intro-strip.five { grid-template-columns: 1fr 1fr; padding: 0; }
+  .intro-strip > a { min-height: 110px; justify-content: flex-start; padding: 20px 16px; gap: 12px; }
+  .intro-strip strong { font-size: 22px; }
+  .intro-strip.five > a:last-child { grid-column: 1 / -1; justify-content: center; }
+  .intro-strip svg { height: 26px; width: 26px; }
+}

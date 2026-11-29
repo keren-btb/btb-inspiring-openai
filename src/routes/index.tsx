@@ -424,14 +424,18 @@ function HomePage() {
           </div>
         )}
 
-        <div className="scroll-note" aria-hidden="true"><span /> Scroll to investigate</div>
       </header>
 
-      <section className="intro-strip" aria-label="Experience details">
-        <div><Clock3 /><span>{stats?.duration ? <><strong>{stats.duration}</strong> minute adventures</> : <strong>Escape rooms</strong>}</span></div>
-        <div><Users /><span>{stats?.players ? <><strong>{stats.players}</strong> players</> : <strong>Groups welcome</strong>}</span></div>
-        <div><MapPin /><span><strong>{town || 'Hawke’s Bay'}</strong>{town ? ' Hawke’s Bay' : ''}</span></div>
-        <div><Puzzle /><span><strong>Local</strong> owned & run</span></div>
+      <section className={`intro-strip${rating ? ' five' : stats?.fromPP != null ? ' five' : ''}`} aria-label="Experience details">
+        <a href="#rooms"><Clock3 /><span>{stats?.duration ? <><strong>{stats.duration}</strong> minute adventures</> : <strong>Escape rooms</strong>}</span></a>
+        <a href="#book"><Users /><span>{stats?.players ? <><strong>{stats.players}</strong> players</> : <strong>Groups welcome</strong>}</span></a>
+        <a href="#visit"><MapPin /><span><strong>{town || 'Hawke’s Bay'}</strong>{town ? ' Hawke’s Bay' : ''}</span></a>
+        <a href="#experience"><Puzzle /><span><strong>Local</strong> owned & run</span></a>
+        {rating ? (
+          <a href="#reviews"><Star /><span><strong>{rating} ★</strong> Google reviews</span></a>
+        ) : stats?.fromPP != null ? (
+          <a href="#book"><Ticket /><span><strong>From {money(stats.fromPP)}</strong> per person</span></a>
+        ) : null}
       </section>
 
       <section className="rooms-section" id="rooms">
@@ -440,7 +444,7 @@ function HomePage() {
             <p className="eyebrow dark"><span /> Case files</p>
             <h2>Pick your<br /><em>whole-room escape.</em></h2>
           </div>
-          <p>Our rooms are set up and run by us here in {town || 'Hawke’s Bay'}, including Saving Christmas, which we designed and built from scratch. Expect hands-on puzzles, plenty of “aha!” moments and a friendly game master looking after you.</p>
+          <p>Our rooms are set up and run by us here in <span className="town-hl">{town || 'Hawke’s Bay'}</span>, including Saving Christmas, which we designed and built from scratch. Expect hands-on puzzles, plenty of “aha!” moments and a friendly game master looking after you. Or <a href="#portable" className="intro-link">scroll down for our excellent escape rooms in a box</a>.</p>
         </div>
         {!data && <p className="bg-note">{loadingNote}</p>}
         <div className={`room-grid${mainRooms.length === 2 ? ' two' : ''}`}>
@@ -550,7 +554,7 @@ function HomePage() {
       </section>
 
       {reviews.length > 0 && (
-        <section className="reviews-section">
+        <section className="reviews-section" id="reviews">
           <div className="reviews-heading">
             <div>
               <strong>{rating}</strong>
