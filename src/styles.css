@@ -1793,6 +1793,17 @@ input:focus-visible {
   gap: 6px;
   padding: 28px 24px;
 }
+.vr-price:not(.featured) { border: 2px solid var(--teal); }
+.vr-casual-note {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  border: 1px dashed rgba(248, 243, 233, 0.35);
+  padding: 16px 20px;
+}
+.vr-casual-note svg { color: var(--teal); flex: none; }
+.vr-casual-note p { flex: 1 1 220px; margin: 0; font-size: 15px; line-height: 1.6; color: rgba(248, 243, 233, 0.85); }
+.vr-note-btn { background: none; border: 2px solid var(--teal); color: var(--teal); font: inherit; font-weight: 700; padding: 8px 16px; cursor: pointer; }
+.vr-note-btn:hover { background: var(--teal); color: var(--forest-deep); }
 .vr-price.featured { background: var(--teal); border-color: var(--teal); color: var(--forest-deep); }
 .vr-price svg { margin-bottom: 10px; }
 .vr-price small { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }

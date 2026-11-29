@@ -16,7 +16,7 @@
 // ---------------------------------------------------------------------------
 
 // Website build version — shown in the page source as <meta name="btb-site-version">. Bump it with every change.
-export const SITE_VERSION = '2.0.2' // 2.0.2: several casual VR games → lowest shown as "from"; 2.0.1: casual VR price from a non-bookable VR game in Settings > Games
+export const SITE_VERSION = '2.0.3' // 2.0.3: teal border on the casual VR box; casual VR 'message us to check we're open' note (wording from Settings > Booking page text); 2.0.2: several casual VR games → lowest shown as "from"; 2.0.1: casual VR price from a non-bookable VR game in Settings > Games
 
 export const SB_URL = 'https://dcksohetvlonijtcbjwe.supabase.co'
 // Public (anon) key — the same one the booking page uses. Safe to be public.
@@ -99,7 +99,11 @@ export type BtbData = {
   rooms: SiteRoomRow[]
   reviews: Review[]
   faqs: FaqRow[]
+  text: BookingText
 }
+
+// Wording the owners edit in the BtB app (Settings > Booking page text)
+export type BookingText = { vrCasual?: { title?: string; sub?: string } }
 
 // ---------------------------------------------------------------------------
 // Loading (one request per source, shared by every part of the page)
@@ -120,7 +124,7 @@ let cache: Promise<BtbData> | null = null
 export function loadBtbData(): Promise<BtbData> {
   if (cache) return cache
   cache = Promise.all([
-    get('settings?select=key,value&key=in.(btb_booking_config,btb_games)'),
+    get('settings?select=key,value&key=in.(btb_booking_config,btb_games,btb_booking_text)'),
     get('rpc/public_site_rooms').catch(() => []),
     get('rpc/public_site_reviews').catch(() => []),
     get('rpc/public_site_faqs').catch(() => []),
@@ -129,7 +133,8 @@ export function loadBtbData(): Promise<BtbData> {
     for (const row of settings as { key: string; value: unknown }[]) byKey[row.key] = parseSetting(row.value)
     const config = (byKey.btb_booking_config as BookingConfig) || {}
     const games = Array.isArray(byKey.btb_games) ? (byKey.btb_games as Game[]) : []
-    return { config, games, rooms: rooms || [], reviews: reviews || [], faqs: faqs || [] }
+    const text = (byKey.btb_booking_text as BookingText) || {}
+    return { config, games, rooms: rooms || [], reviews: reviews || [], faqs: faqs || [], text }
   })
   cache.catch(() => { cache = null }) // allow a retry on the next call
   return cache

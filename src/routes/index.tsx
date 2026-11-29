@@ -16,6 +16,7 @@ import {
   Ticket,
   Users,
   X,
+  MessageCircle,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { RoomFile, type RoomInfo } from '../components/RoomFile'
@@ -480,6 +481,13 @@ function HomePage() {
               <small>Casual</small>
               <strong>{vrCasualPrice != null ? `from ${money(vrCasualPrice)}` : vrCasualFacts!.priceShort}</strong>
               <span>{vrCasualPrice != null ? 'per person, per ride' : 'per ride'}</span>
+            </div>
+          )}
+          {vrCasual && (
+            <div className="vr-casual-note">
+              <MessageCircle size={20} />
+              <p>{data?.text?.vrCasual?.sub || 'Not booking a full hour? Drop us a message and we’ll let you know if we can fit you in for a shorter session.'}</p>
+              <button type="button" className="vr-note-btn" onClick={() => setContactOpen(true)}>Message us</button>
             </div>
           )}
           {vrPrice && (
