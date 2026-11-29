@@ -16,7 +16,7 @@
 // ---------------------------------------------------------------------------
 
 // Website build version — shown in the page source as <meta name="btb-site-version">. Bump it with every change.
-export const SITE_VERSION = '2.0.5' // 2.0.5: Fredoka (fun font) for menu + buttons, bigger menu; headings in bright teal; bigger rooms intro with teal town + link to box escapes; teal strip bigger, clickable, 5th item (Google rating); 'Scroll to investigate' hint removed; 2.0.4: casual VR note moved under both price boxes (boxes side by side again); 2.0.3: teal border on the casual VR box; casual VR 'message us to check we're open' note (wording from Settings > Booking page text); 2.0.2: several casual VR games → lowest shown as "from"; 2.0.1: casual VR price from a non-bookable VR game in Settings > Games
+export const SITE_VERSION = '2.0.6' // 2.0.6: bigger logo hanging below the menu bar; menu bigger; town in fun font; 'how it works' text bigger; extras clickable, 'Grab a box' renamed, new 'We buy board games'; 2.0.5: Fredoka (fun font) for menu + buttons, bigger menu; headings in bright teal; bigger rooms intro with teal town + link to box escapes; teal strip bigger, clickable, 5th item (Google rating); 'Scroll to investigate' hint removed; 2.0.4: casual VR note moved under both price boxes (boxes side by side again); 2.0.3: teal border on the casual VR box; casual VR 'message us to check we're open' note (wording from Settings > Booking page text); 2.0.2: several casual VR games → lowest shown as "from"; 2.0.1: casual VR price from a non-bookable VR game in Settings > Games
 
 export const SB_URL = 'https://dcksohetvlonijtcbjwe.supabase.co'
 // Public (anon) key — the same one the booking page uses. Safe to be public.

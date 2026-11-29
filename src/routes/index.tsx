@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Star,
+  Handshake,
   Ticket,
   Users,
   X,
@@ -530,9 +531,10 @@ function HomePage() {
             <div><span>03</span><p><strong>Beat the clock</strong>Make your escape—or leave with a very good story either way.</p></div>
           </div>
           <div className="experience-extras">
-            <div><Gamepad2 /><span><strong>Also on site</strong>VR chairs</span></div>
-            <div><Puzzle /><span><strong>Grab a box</strong>Escape rooms in a box</span></div>
-            <div><ShoppingBag /><span><strong>Board games</strong>For sale, new & secondhand</span></div>
+            <a href="#vr"><Gamepad2 /><span><strong>Also on site</strong>VR chairs</span></a>
+            <a href="#portable"><Puzzle /><span><strong>Escape in a box</strong>Play here, some can come to you</span></a>
+            <a href="#boardgames"><ShoppingBag /><span><strong>Board games</strong>For sale, new & secondhand</span></a>
+            <button type="button" onClick={() => setContactOpen(true)}><Handshake /><span><strong>We buy board games</strong>Got games to sell? Talk to us</span></button>
           </div>
         </div>
       </section>
