@@ -1,9 +1,11 @@
+import type { T } from '../lib/siteText'
 import { ChevronRight, Heart, Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { appPage, asset, loadBoardGames, telHref, type ShopGame } from '../lib/btb'
+import { appPage, loadBoardGames, telHref, type ShopGame } from '../lib/btb'
 
 // ---- Board games: live list of games for sale, straight from the BtB app's POS products ----
-export function BoardGamesSection({ phone }: { phone?: string }) {
+// banner: chosen in BtB App > Website photos (the page passes the built-in picture if none is chosen)
+export function BoardGamesSection({ t, phone, banner }: { t: T; phone?: string; banner?: string }) {
   const [games, setGames] = useState<ShopGame[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [query, setQuery] = useState('')
@@ -25,13 +27,13 @@ export function BoardGamesSection({ phone }: { phone?: string }) {
     <section className="boardgames-section" id="boardgames">
       <div className="section-heading">
         <div>
-          <p className="eyebrow dark"><span /> Board games</p>
-          <h2>Roll the dice.<br /><em>Take one home.</em></h2>
+          <p className="eyebrow dark"><span /> {t('bg.eyebrow')}</p>
+          <h2>{t('bg.ha')}<br /><em>{t('bg.hb')}</em></h2>
         </div>
-        <p>Take a game home. We sell board games new and secondhand. Have a browse of what’s on our shelves below.</p>
+        <p>{t('bg.intro')}</p>
       </div>
 
-      <img className="bg-banner" src={asset('/images/board-games.svg')} alt="Illustration of board games: dice, meeples, cards and a game board" />
+      <img className="bg-banner" src={banner} alt="Illustration of board games: dice, meeples, cards and a game board" />
 
       <div className="bg-grid">
         <div className="bg-shop">
@@ -65,7 +67,7 @@ export function BoardGamesSection({ phone }: { phone?: string }) {
             <Heart size={18} />
             <span>Can’t see the game you want? <a href={appPage('game_wishlist_form.html')} target="_blank" rel="noreferrer">Join our wishlist</a> and we’ll let you know when a copy comes in.</span>
           </div>
-          <p className="bg-fineprint">Please note: this list may not always be correct. Games sell quickly and prices can change, so give us a call or message before you come in for a particular game. Prices in NZD.</p>
+          <p className="bg-fineprint">{t('bg.fineprint')}</p>
         </div>
       </div>
     </section>

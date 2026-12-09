@@ -1,3 +1,4 @@
+import type { T } from '../lib/siteText'
 import { Lock, LockOpen } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -51,7 +52,7 @@ function Answer({ item, open, done }: { item: FaqItem; open: boolean; done: bool
   )
 }
 
-export function Faq({ items, phone, tel }: { items: FaqItem[]; phone?: string; tel?: string }) {
+export function Faq({ t, items, phone, tel }: { t: T; items: FaqItem[]; phone?: string; tel?: string }) {
   const [open, setOpen] = useState<number | null>(null)
   const [done, setDone] = useState<Record<number, boolean>>({})
 
@@ -65,9 +66,9 @@ export function Faq({ items, phone, tel }: { items: FaqItem[]; phone?: string; t
   return (
     <section className="faq-section" id="faq">
       <div className="faq-heading">
-        <p className="eyebrow dark"><span /> Frequently asked</p>
-        <h2>Questions?<br /><em>Let’s crack them.</em></h2>
-        <p>Tap a padlock to unlock the answer.{phone && <> Still stuck? Call us on <a href={tel}>{phone}</a>.</>}</p>
+        <p className="eyebrow dark"><span /> {t('faq.eyebrow')}</p>
+        <h2>{t('faq.ha')}<br /><em>{t('faq.hb')}</em></h2>
+        <p>{t('faq.intro')}{phone && <> Still stuck? Call us on <a href={tel}>{phone}</a>.</>}</p>
       </div>
       {!items.length && <p className="bg-note">Loading questions…</p>}
       <ol className="faq-list">

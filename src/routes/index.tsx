@@ -5,6 +5,7 @@ import {
   Clock3,
   Facebook,
   Gamepad2,
+  Gift,
   MapPin,
   Menu,
   MessageSquareText,
@@ -28,8 +29,10 @@ import { ReviewScroller, averageRating } from '../components/Reviews'
 import { ContactCard } from '../components/Contact'
 import { MiniTicket, type TicketInfo } from '../components/MiniTicket'
 import { useBtb } from '../lib/useBtb'
+import { makeText } from '../lib/siteText'
 import {
   BOOKING_PAGE,
+  appPage,
   asset,
   bookingUrl,
   fillTokens,
@@ -221,6 +224,15 @@ function HomePage() {
   const vrCasualFacts = data && vrCasual ? gameFacts(data.config, vrCasual) : undefined
   const vrCasualPrice = casualPPs.length ? Math.min(...casualPPs) : undefined
 
+  // Photos chosen in BtB App > Settings > Website > Website photos (else the built-in ones)
+  // Until the app settings arrive we show no photo (so the old one never flashes up before your chosen one);
+  // if the settings can't load, the built-in photos are used.
+  const photosReady = !!data || failed
+  const sitePhoto = (key: 'logo' | 'hero' | 'vr' | 'experience' | 'boardgames', file: string) =>
+    photosReady ? data?.config.sitePhotos?.[key] || asset(file) : undefined
+  const heroPhoto = data?.config.sitePhotos?.hero
+  const heroStyle = !photosReady ? { backgroundImage: 'none' } : heroPhoto ? { backgroundImage: `url("${heroPhoto}")` } : undefined
+
   const reviews = data?.reviews || []
   const rating = averageRating(reviews)
   const heroQuote = reviews[0]?.review_text.split(/(?<=[.!?])\s/)[0]
@@ -242,6 +254,7 @@ function HomePage() {
   )
   const hours = data ? openingRows(data.config) : []
   const town = biz.address2 || ''
+  const { t, tRich } = makeText(data?.config, town)
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [widgetSrc, setWidgetSrc] = useState(bookingUrl())
@@ -368,7 +381,7 @@ function HomePage() {
     <main>
       <nav className="site-nav" aria-label="Main navigation">
         <a className="brand" href="#top" aria-label="Beyond the Box home">
-          <img src={asset('/images/btb-logo.webp')} alt="Beyond the Box Escape Rooms" width="720" height="322" />
+          <img src={sitePhoto('logo', '/images/btb-logo.webp')} alt="Beyond the Box Escape Rooms" width="720" height="322" />
         </a>
 
         <button ref={bookBtnMobile} className="nav-book nav-book-mobile" type="button" onClick={() => { setMenuOpen(false); goToBooking() }}>
@@ -381,34 +394,35 @@ function HomePage() {
         </button>
 
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
-          <a href="#rooms" onClick={() => setMenuOpen(false)}>Rooms</a>
-          <a href="#portable" onClick={() => setMenuOpen(false)}>Escape room in a box</a>
-          <a href="#vr" onClick={() => setMenuOpen(false)}>VR chairs</a>
-          <a href="#boardgames" onClick={() => setMenuOpen(false)}>Board games</a>
-          <a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a>
-          <a href="#visit" onClick={() => setMenuOpen(false)}>Visit</a>
-          <button type="button" className="nav-contact" onClick={() => { setMenuOpen(false); setContactOpen(true) }}>Contact us</button>
+          <a href="#rooms" onClick={() => setMenuOpen(false)}>{t('menu.rooms')}</a>
+          <a href="#portable" onClick={() => setMenuOpen(false)}>{t('menu.portable')}</a>
+          <a href="#vr" onClick={() => setMenuOpen(false)}>{t('menu.vr')}</a>
+          <a href="#boardgames" onClick={() => setMenuOpen(false)}>{t('menu.boardgames')}</a>
+          <a href="#faq" onClick={() => setMenuOpen(false)}>{t('menu.faq')}</a>
+          <a href="#visit" onClick={() => setMenuOpen(false)}>{t('menu.visit')}</a>
+          <button type="button" className="nav-contact" onClick={() => { setMenuOpen(false); setContactOpen(true) }}>{t('menu.contact')}</button>
           <button ref={bookBtn} className="nav-book" type="button" onClick={() => { setMenuOpen(false); goToBooking() }}>
             <span className="nav-book-shine" aria-hidden="true" />
-            <span className="nav-book-text">Book now</span> <Ticket className="nav-book-ticket" size={17} />
+            <span className="nav-book-text">{t('menu.book')}</span> <Ticket className="nav-book-ticket" size={17} />
           </button>
         </div>
       </nav>
 
       <header className="hero" id="top">
-        <div className="hero-photo" aria-hidden="true" />
+        <div className="hero-photo" aria-hidden="true" style={heroStyle} />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
 
         <div className="hero-content">
-          <div className="eyebrow reveal reveal-1"><span /> Hawke’s Bay’s home of curious minds</div>
-          <h1 className="reveal reveal-2">Step inside.<em>Think beyond.</em></h1>
+          <div className="eyebrow reveal reveal-1"><span /> {t('hero.eyebrow')}</div>
+          <h1 className="reveal reveal-2">{t('hero.h1a')}<em>{t('hero.h1b')}</em></h1>
           <p className="hero-copy reveal reveal-3">
-            Escape rooms built and run right here in {town || 'Hawke’s Bay'}. Friendly for first-timers, and a real challenge for experienced players.
+            {t('hero.copy')}
           </p>
           <div className="hero-actions reveal reveal-4">
-            <button className="button primary" type="button" onClick={goToBooking}>Choose your adventure <ArrowRight size={19} /></button>
-            <a className="text-link" href="#rooms">Explore the rooms <ChevronRight size={18} /></a>
+            <button className="button primary" type="button" onClick={goToBooking}>{t('hero.button')} <ArrowRight size={19} /></button>
+            <a className="button voucher" href={appPage('gift_voucher_request.html')}>{t('hero.voucher')} <Gift size={18} /></a>
+            <a className="text-link" href="#rooms">{t('hero.link')} <ChevronRight size={18} /></a>
           </div>
         </div>
 
@@ -428,12 +442,12 @@ function HomePage() {
       </header>
 
       <section className={`intro-strip${rating ? ' five' : stats?.fromPP != null ? ' five' : ''}`} aria-label="Experience details">
-        <a href="#rooms"><Clock3 /><span>{stats?.duration ? <><strong>{stats.duration}</strong> minute adventures</> : <strong>Escape rooms</strong>}</span></a>
-        <a href="#book"><Users /><span>{stats?.players ? <><strong>{stats.players}</strong> players</> : <strong>Groups welcome</strong>}</span></a>
+        <a href="#rooms"><Clock3 /><span>{stats?.duration ? <><strong>{stats.duration}</strong> {t('strip.minutes')}</> : <strong>Escape rooms</strong>}</span></a>
+        <a href="#book"><Users /><span>{stats?.players ? <><strong>{stats.players}</strong> {t('strip.players')}</> : <strong>Groups welcome</strong>}</span></a>
         <a href="#visit"><MapPin /><span><strong>{town || 'Hawke’s Bay'}</strong>{town ? ' Hawke’s Bay' : ''}</span></a>
-        <a href="#experience"><Puzzle /><span><strong>Local</strong> owned & run</span></a>
+        <a href="#experience"><Puzzle /><span><strong>{t('strip.local1')}</strong> {t('strip.local2')}</span></a>
         {rating ? (
-          <a href="#reviews"><Star /><span><strong>{rating} ★</strong> Google reviews</span></a>
+          <a href="#reviews"><Star /><span><strong>{rating} ★</strong> {t('strip.reviews')}</span></a>
         ) : stats?.fromPP != null ? (
           <a href="#book"><Ticket /><span><strong>From {money(stats.fromPP)}</strong> per person</span></a>
         ) : null}
@@ -442,10 +456,10 @@ function HomePage() {
       <section className="rooms-section" id="rooms">
         <div className="section-heading">
           <div>
-            <p className="eyebrow dark"><span /> Case files</p>
-            <h2>Pick your<br /><em>whole-room escape.</em></h2>
+            <p className="eyebrow dark"><span /> {t('rooms.eyebrow')}</p>
+            <h2>{t('rooms.ha')}<br /><em>{t('rooms.hb')}</em></h2>
           </div>
-          <p>Our rooms are set up and run by us here in <span className="town-hl">{town || 'Hawke’s Bay'}</span>, including Saving Christmas, which we designed and built from scratch. Expect hands-on puzzles, plenty of “aha!” moments and a friendly game master looking after you. Or <a href="#portable" className="intro-link">scroll down for our excellent escape rooms in a box</a>.</p>
+          <p>{tRich('rooms.intro')}{t('rooms.link') && <> <a href="#portable" className="intro-link">{t('rooms.link')}</a></>}</p>
         </div>
         {!data && <p className="bg-note">{loadingNote}</p>}
         <div className={`room-grid${mainRooms.length === 2 ? ' two' : ''}`}>
@@ -458,10 +472,10 @@ function HomePage() {
       <section className="rooms-section portable-section" id="portable">
         <div className="section-heading">
           <div>
-            <p className="eyebrow dark"><span /> Escape rooms in a box</p>
-            <h2>Real escape rooms.<br /><em>Packed in a box.</em></h2>
+            <p className="eyebrow dark"><span /> {t('portable.eyebrow')}</p>
+            <h2>{t('portable.ha')}<br /><em>{t('portable.hb')}</em></h2>
           </div>
-          <p>These are proper escape rooms, with a story, locks to crack and the clock ticking. The whole game just happens to fit inside a box or chest. Play them here at Beyond the Box, and some can come to your place too.</p>
+          <p>{tRich('portable.intro')}</p>
         </div>
         <div className="room-grid">
           {boxRooms.map((r) => (
@@ -470,37 +484,37 @@ function HomePage() {
         </div>
       </section>
 
-      <CrackTheCode />
+      <CrackTheCode t={t} />
 
       <section className="vr-section" id="vr">
         <div className="vr-copy">
-          <p className="eyebrow light"><span /> Virtual reality</p>
-          <h2>Strap in.<br /><em>Hold on.</em></h2>
-          <p className="lead">Climb into one of our VR chairs and get lost in another world. A quick thrill on its own, or the perfect add-on before or after your escape room.</p>
-          <img className="vr-photo" src={asset('/images/vr-chairs.webp')} alt="Two people riding the VR chairs" />
+          <p className="eyebrow light"><span /> {t('vr.eyebrow')}</p>
+          <h2>{t('vr.ha')}<br /><em>{t('vr.hb')}</em></h2>
+          <p className="lead">{tRich('vr.lead')}</p>
+          <img className="vr-photo" src={sitePhoto('vr', '/images/vr-chairs.webp')} alt="Two people riding the VR chairs" />
         </div>
         <div className="vr-prices">
           {vrCasual && (vrCasualPrice != null || vrCasualFacts?.priceShort) && (
             <div className="vr-price">
               <Gamepad2 />
-              <small>Casual</small>
+              <small>{t('vr.casualLabel')}</small>
               <strong>{vrCasualPrice != null ? `from ${money(vrCasualPrice)}` : vrCasualFacts!.priceShort}</strong>
-              <span>{vrCasualPrice != null ? 'per person, per ride' : 'per ride'}</span>
+              <span>{vrCasualPrice != null ? t('vr.casualUnit') : 'per ride'}</span>
             </div>
           )}
           {vrPrice && (
             <div className="vr-price featured">
               <Clock3 />
-              <small>By the hour</small>
+              <small>{t('vr.hourLabel')}</small>
               <strong>{vrPrice}</strong>
-              <span>unlimited rides for your group</span>
+              <span>{t('vr.hourUnit')}</span>
             </div>
           )}
           {vrCasual && (
             <div className="vr-casual-note">
               <MessageCircle size={20} />
               <p>{data?.text?.vrCasual?.sub || 'Not booking a full hour? Drop us a message and we’ll let you know if we can fit you in for a shorter session.'}</p>
-              <button type="button" className="vr-note-btn" onClick={() => setContactOpen(true)}>Message us</button>
+              <button type="button" className="vr-note-btn" onClick={() => setContactOpen(true)}>{t('vr.message')}</button>
             </div>
           )}
           {vrGame ? (
@@ -511,44 +525,44 @@ function HomePage() {
         </div>
       </section>
 
-      <BoardGamesSection phone={phone} />
+      <BoardGamesSection t={t} phone={phone} banner={sitePhoto('boardgames', '/images/board-games.svg')} />
 
       <section className="experience-section" id="experience">
         <div className="experience-photo">
-          <img src={asset('/images/experience.webp')} alt="Players enjoying a Beyond the Box experience" />
+          <img src={sitePhoto('experience', '/images/experience.webp')} alt="Players enjoying a Beyond the Box experience" />
           <div className="photo-note">
             <Puzzle size={20} />
-            <span><strong>Locally run</strong>Local rooms. Friendly faces.</span>
+            <span><strong>{t('exp.noteTitle')}</strong>{t('exp.noteText')}</span>
           </div>
         </div>
         <div className="experience-copy">
-          <p className="eyebrow light"><span /> More than padlocks</p>
-          <h2>A proper<br /><em>brain buzz.</em></h2>
-          <p className="lead">The best escape rooms make time disappear. For one hour, the phones go away, the team clicks into gear and every small discovery feels enormous.</p>
+          <p className="eyebrow light"><span /> {t('exp.eyebrow')}</p>
+          <h2>{t('exp.ha')}<br /><em>{t('exp.hb')}</em></h2>
+          <p className="lead">{tRich('exp.lead')}</p>
           <div className="experience-list">
-            <div><span>01</span><p><strong>Gather your crew</strong>Friends, whānau, colleagues or a very confident date.</p></div>
-            <div><span>02</span><p><strong>Follow the story</strong>Search, connect, experiment and ask for a hint if you need one.</p></div>
-            <div><span>03</span><p><strong>Beat the clock</strong>Make your escape—or leave with a very good story either way.</p></div>
+            <div><span>01</span><p><strong>{t('exp.s1t')}</strong>{t('exp.s1')}</p></div>
+            <div><span>02</span><p><strong>{t('exp.s2t')}</strong>{t('exp.s2')}</p></div>
+            <div><span>03</span><p><strong>{t('exp.s3t')}</strong>{t('exp.s3')}</p></div>
           </div>
           <div className="experience-extras">
-            <a href="#vr"><Gamepad2 /><span><strong>Also on site</strong>VR chairs</span></a>
-            <a href="#portable"><Puzzle /><span><strong>Escape in a box</strong>Play here, some can come to you</span></a>
-            <a href="#boardgames"><ShoppingBag /><span><strong>Board games</strong>For sale, new & secondhand</span></a>
-            <button type="button" onClick={() => setContactOpen(true)}><Handshake /><span><strong>We buy board games</strong>Got games to sell? Talk to us</span></button>
+            <a href="#vr"><Gamepad2 /><span><strong>{t('exp.x1t')}</strong>{t('exp.x1')}</span></a>
+            <a href="#portable"><Puzzle /><span><strong>{t('exp.x2t')}</strong>{t('exp.x2')}</span></a>
+            <a href="#boardgames"><ShoppingBag /><span><strong>{t('exp.x3t')}</strong>{t('exp.x3')}</span></a>
+            <button type="button" onClick={() => setContactOpen(true)}><Handshake /><span><strong>{t('exp.x4t')}</strong>{t('exp.x4')}</span></button>
           </div>
         </div>
       </section>
 
       <section className="booking-section" id="book">
         <div className="booking-heading">
-          <p className="eyebrow dark"><span /> Box office</p>
-          <h2>Your next great<br /><em>story starts here.</em></h2>
-          <p>Pick your adventure, choose a time that suits and you’re booked in. Live availability, straight from our calendar.</p>
+          <p className="eyebrow dark"><span /> {t('book.eyebrow')}</p>
+          <h2>{t('book.ha')}<br /><em>{t('book.hb')}</em></h2>
+          <p>{tRich('book.intro')}</p>
         </div>
         <div className="booking-embed">
           <iframe id="booking-frame" title="Book a session at Beyond the Box" src={widgetSrc} style={{ height: widgetHeight }} />
           <p className="booking-embed-note">
-            <ShieldCheck size={16} /> No payment is taken online. Trouble booking?{' '}
+            <ShieldCheck size={16} /> {t('book.note')}{' '}
             {phone && <>Call <a href={tel}>{phone}</a> or{' '}</>}
             <a href={BOOKING_PAGE} target="_blank" rel="noreferrer">open the booking page on its own</a>.
           </p>
@@ -562,20 +576,20 @@ function HomePage() {
               <strong>{rating}</strong>
               <div className="stars">{[0, 1, 2, 3, 4].map((s) => <Star key={s} fill="currentColor" />)}</div>
             </div>
-            <h2>Escaped with<br /><em>good stories.</em></h2>
-            <p>Based on Google reviews from real players.</p>
+            <h2>{t('rev.ha')}<br /><em>{t('rev.hb')}</em></h2>
+            <p>{t('rev.sub')}</p>
           </div>
           <ReviewScroller reviews={reviews} />
         </section>
       )}
 
-      <Faq items={faqItems} phone={phone} tel={tel} />
+      <Faq t={t} items={faqItems} phone={phone} tel={tel} />
 
       <section className="visit-section" id="visit">
         <div className="visit-main">
-          <p className="eyebrow light"><span /> Plan your visit</p>
-          <h2>Ready when<br /><em>you are.</em></h2>
-          <p>Sessions run by appointment, so booking ahead is the best way to get the room and time you want.</p>
+          <p className="eyebrow light"><span /> {t('visit.eyebrow')}</p>
+          <h2>{t('visit.ha')}<br /><em>{t('visit.hb')}</em></h2>
+          <p>{tRich('visit.intro')}</p>
           <div className="contact-links">
             {phone && <a href={tel}><Phone /> <span><small>Call us</small>{phone}</span></a>}
             {biz.facebookUrl && <a href={biz.facebookUrl} target="_blank" rel="noreferrer"><Facebook /> <span><small>Message us</small>Facebook</span></a>}
@@ -591,22 +605,22 @@ function HomePage() {
           )}
         </div>
         <div className="hours-card">
-          <div className="hours-title"><Clock3 /><span><small>Opening hours</small>By appointment</span></div>
+          <div className="hours-title"><Clock3 /><span><small>Opening hours</small>{t('visit.hoursSub')}</span></div>
           {!data && <p>{loadingNote}</p>}
           {hours.map((h) => (
             <div className="hours-row" key={h.days}><span>{h.days}</span><strong>{h.hours}</strong></div>
           ))}
           {biz.holidayHours && <div className="hours-row"><span>School & public holidays</span><strong>{biz.holidayHours}</strong></div>}
           {biz.hoursNote && <p className="hours-note">{biz.hoursNote}</p>}
-          {phone && <p>Need another time? Give us a call and we’ll see what we can do.</p>}
-          <button className="button cream" type="button" onClick={() => bookGame()}>Book now <Ticket size={18} /></button>
+          {phone && <p>{t('visit.callNote')}</p>}
+          <button className="button cream" type="button" onClick={() => bookGame()}>{t('visit.book')} <Ticket size={18} /></button>
         </div>
       </section>
 
       <footer className="site-footer">
         <div className="footer-brand">
-          <img src={asset('/images/btb-logo.webp')} alt="Beyond the Box Escape Rooms" width="720" height="322" />
-          <p>Escape rooms, escape rooms in a box, VR and board games, run by us in {town || 'Hawke’s Bay'}, New Zealand.</p>
+          <img src={sitePhoto('logo', '/images/btb-logo.webp')} alt="Beyond the Box Escape Rooms" width="720" height="322" />
+          <p>{t('footer.blurb')}</p>
         </div>
         <div>
           <strong>Explore</strong>
@@ -615,6 +629,7 @@ function HomePage() {
           <a href="#vr">VR chairs</a>
           <a href="#boardgames">Board games</a>
           <a href="#book">Book a session</a>
+          <a href={appPage('gift_voucher_request.html')}>Gift vouchers</a>
         </div>
         <div>
           <strong>Visit</strong>
@@ -625,7 +640,7 @@ function HomePage() {
           {biz.facebookUrl && <a href={biz.facebookUrl} target="_blank" rel="noreferrer">Facebook</a>}
         </div>
         {stats?.fromPP != null && (
-          <div className="footer-ticket"><Ticket /><span><small>Room entry from</small><strong>{money(stats.fromPP)}</strong> per person</span></div>
+          <div className="footer-ticket"><Ticket /><span><small>{t('footer.fromLabel')}</small><strong>{money(stats.fromPP)}</strong> per person</span></div>
         )}
         <p className="copyright">© {new Date().getFullYear()} Beyond the Box Escape Rooms</p>
       </footer>

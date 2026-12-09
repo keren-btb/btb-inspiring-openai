@@ -16,7 +16,7 @@
 // ---------------------------------------------------------------------------
 
 // Website build version — shown in the page source as <meta name="btb-site-version">. Bump it with every change.
-export const SITE_VERSION = '2.0.6' // 2.0.6: bigger logo hanging below the menu bar; menu bigger; town in fun font; 'how it works' text bigger; extras clickable, 'Grab a box' renamed, new 'We buy board games'; 2.0.5: Fredoka (fun font) for menu + buttons, bigger menu; headings in bright teal; bigger rooms intro with teal town + link to box escapes; teal strip bigger, clickable, 5th item (Google rating); 'Scroll to investigate' hint removed; 2.0.4: casual VR note moved under both price boxes (boxes side by side again); 2.0.3: teal border on the casual VR box; casual VR 'message us to check we're open' note (wording from Settings > Booking page text); 2.0.2: several casual VR games → lowest shown as "from"; 2.0.1: casual VR price from a non-bookable VR game in Settings > Games
+export const SITE_VERSION = '2.0.8' // 2.0.8: all website wording can be changed in BtB App > Website wording (originals in site-text.json); 2.0.7: photos (logo, top picture, VR, brain buzz, board games) come from BtB App > Website photos, else the built-in ones; 2.0.6: bigger logo hanging below the menu bar; menu bigger; town in fun font; 'how it works' text bigger; extras clickable, 'Grab a box' renamed, new 'We buy board games'; 2.0.5: Fredoka (fun font) for menu + buttons, bigger menu; headings in bright teal; bigger rooms intro with teal town + link to box escapes; teal strip bigger, clickable, 5th item (Google rating); 'Scroll to investigate' hint removed; 2.0.4: casual VR note moved under both price boxes (boxes side by side again); 2.0.3: teal border on the casual VR box; casual VR 'message us to check we're open' note (wording from Settings > Booking page text); 2.0.2: several casual VR games → lowest shown as "from"; 2.0.1: casual VR price from a non-bookable VR game in Settings > Games
 
 export const SB_URL = 'https://dcksohetvlonijtcbjwe.supabase.co'
 // Public (anon) key — the same one the booking page uses. Safe to be public.
@@ -66,6 +66,8 @@ export type Business = {
   hoursNote?: string
 }
 export type BookingConfig = {
+  siteText?: Record<string, string>
+  sitePhotos?: Partial<Record<'logo' | 'hero' | 'vr' | 'experience' | 'boardgames', string>>
   openingHours?: OpeningDay[]
   gamePriceTiers?: Record<string, Tier[]>
   gameFlatPrice?: Record<string, number>

@@ -305,6 +305,16 @@ input:focus-visible {
   width: 100%;
 }
 
+.button.voucher {
+  background: transparent;
+  border: 1.5px solid rgba(255, 250, 240, 0.7);
+  color: #fffaf0;
+}
+
+.button.voucher:hover {
+  background: rgba(255, 250, 240, 0.12);
+}
+
 .button.cream {
   background: var(--paper);
   color: var(--forest);
@@ -3145,3 +3155,21 @@ button.room-image-wrap:focus-visible { outline: 3px solid var(--teal); outline-o
 .experience-extras strong { font-size: 18px; color: #f8f3e9; }
 .experience-extras > a:hover strong, .experience-extras > button:hover strong { color: var(--teal); }
 @media (max-width: 560px) { .experience-extras { grid-template-columns: 1fr; } }
+
+/* ---- 2.0.7: keep the bigger menu on one line on medium screens ---- */
+.nav-links > a, .nav-contact { white-space: nowrap; }
+@media (max-width: 1550px) {
+  .nav-links { gap: clamp(14px, 1.6vw, 28px); }
+  .nav-links > a, .nav-contact { font-size: 16px; }
+}
+@media (max-width: 1250px) {
+  .nav-links { gap: 14px; }
+  .nav-links > a, .nav-contact { font-size: 14.5px; }
+  .site-nav .brand img { height: 84px; }
+}
+.site-nav .brand { flex: none; }
+@media (min-width: 821px) and (max-width: 1050px) {
+  .nav-links { gap: 10px; }
+  .nav-links > a, .nav-contact { font-size: 13px; }
+  .site-nav .brand img { height: 72px; }
+}

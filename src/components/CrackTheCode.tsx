@@ -1,3 +1,4 @@
+import type { T } from '../lib/siteText'
 import { ArrowRight, Anchor, Bell, Clock3, Compass, Crown, Dices, Flashlight, Gem, Ghost, Hourglass, Key, Lightbulb, Lock, LockOpen, Map as MapIcon, Puzzle, Rocket, Search, Star } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
@@ -172,7 +173,7 @@ function ClockFace({ hour, label }: { hour: number; label: string }) {
   )
 }
 
-export function CrackTheCode() {
+export function CrackTheCode({ t }: { t: T }) {
   // Worked out in the browser (not at build time), so it always matches this week.
   // Add ?puzzleweek=1 (or 2, 3 …) to the address to preview the coming weeks.
   const [puzzle, setPuzzle] = useState<WeeklyPuzzle | null>(null)
@@ -244,8 +245,8 @@ export function CrackTheCode() {
   return (
     <section className="lock-section" id="crack-the-code">
       <div className="lock-copy">
-        <p className="eyebrow light"><span /> Puzzle of the week{puzzle ? ` · ${puzzle.title}` : ''}</p>
-        <h2>Can you<br /><em>crack the code?</em></h2>
+        <p className="eyebrow light"><span /> {t('puzzle.eyebrow')}{puzzle ? ` · ${puzzle.title}` : ''}</p>
+        <h2>{t('puzzle.ha')}<br /><em>{t('puzzle.hb')}</em></h2>
         <p className="lead">{puzzle ? puzzle.intro : 'A brand new puzzle every Monday.'}</p>
         {body()}
         {puzzle && (
