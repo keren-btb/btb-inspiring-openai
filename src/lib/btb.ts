@@ -24,9 +24,9 @@ export const SB_ANON =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRja3NvaGV0dmxvbmlqdGNiandlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4NTQ1NzgsImV4cCI6MjA5NjQzMDU3OH0.M_oDB2e0upZUYZijNmigsmXtcKaAFx8iF-nn5FZUkzk'
 const SB_HEADERS = { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` }
 
-export const APP_BASE: string = import.meta.env.VITE_APP_BASE || '/test/'
+export const APP_BASE: string = import.meta.env.VITE_APP_BASE || '/book/'
 export const appPage = (file: string) => `${APP_BASE}${file}`
-export const BOOKING_PAGE = appPage('booking_widget_demo.html')
+export const BOOKING_PAGE = appPage('booking_widget.html')
 export const bookingUrl = (gameId?: string, extra = '') =>
   `${BOOKING_PAGE}?embed=1${gameId ? `&game=${encodeURIComponent(gameId)}` : ''}${extra}`
 

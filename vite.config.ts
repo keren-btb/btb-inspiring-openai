@@ -10,7 +10,7 @@ import tailwindcss from '@tailwindcss/vite'
 //   APP_BASE  — the folder with the BtB app pages (booking page, gift vouchers, wishlist)
 //   SITE_URL  — full public address, used for Google and Facebook link previews
 const SITE_BASE = process.env.SITE_BASE || '/test/new-site/'
-const APP_BASE = process.env.APP_BASE || '/test/'
+const APP_BASE = process.env.APP_BASE || '/book/'
 const SITE_URL = process.env.SITE_URL || `https://www.btbescaperooms.co.nz${SITE_BASE}`
 
 const config = defineConfig({
